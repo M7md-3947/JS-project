@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاريعي | محمد مساعد سعيد</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="js/projects.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>محمد مساعد سعيد</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">عنّي</a></li>
+                    <li><a href="projects.html">مشاريعي</a></li>
+                    <li><a href="contact.html">تواصل</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section>
+            <h2>أبرز مشاريعي</h2>
+            <p>مجموعة من المشاريع التي قمت بتطويرها في مجالات إنترنت الأشياء، الذكاء الاصطناعي، وبرمجة الويب.</p>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <h3>نظام طاقة تك (Taqah Tech)</h3>
+                    <p>نظام ذكي لإدارة الطاقة ومراقبتها باستخدام إنترنت الأشياء (IoT)، مبني بمتحكم ESP32 ومستشعر إضاءة LDR ومرحل للتبديل التلقائي.</p>
+                </article>
+
+                <article class="project-card">
+                    <h3>سَمِـيّ (Digital Twin)</h3>
+                    <p>نموذج توأمة رقمية مدعوم بالذكاء الاصطناعي يهدف لمحاكاة الأعمال ودعم اتخاذ القرار.</p>
+                </article>
+
+                <article class="project-card">
+                    <h3>لعبة البقاء (Survival Web Game)</h3>
+                    <p>لعبة ويب تفاعلية مبرمجة باستخدام HTML و JavaScript.</p>
+                </article>
+
+                <article class="project-card">
+                    <h3>تطبيقات وهياكل بيانات Java</h3>
+                    <p>مشاريع برمجية جامعية تتضمن تطبيقات واجهات رسومية (GUI) وتضمين هياكل البيانات والخوارزميات.</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>مشاريعي على GitHub</h2>
+            <p id="repos-status" class="status-message" aria-live="polite"></p>
+            <div id="github-repos-grid" class="projects-grid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; محمد مساعد سعيد</p>
+        <p>
+            <a href="https://github.com">GitHub</a> |
+            <a href="mailto:example@email.com">البريد الإلكتروني</a>
+        </p>
+    </footer>
+
+</body>
+</html>

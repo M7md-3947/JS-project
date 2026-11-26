@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+/* 1. القواعد الإلزامية في بداية الملف */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 2. المتغيرات اللونية */
+:root {
+    --primary-color: #1e5266;
+    --secondary-color: #2e7794;
+    --bg-color: #fcfbe3;
+    --card-bg: #ffffff;
+    --text-color: #2c3e50;
+    --border-color: #dce4e8;
+    --accent-bg: #eef5f8;
+    --error-color: #b42318;
+    --success-color: #067647;
+}
+
+/* 3. تخطيط الصفحة الأساسي */
+body {
+    margin: 0;
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.75;
+    font-size: 1rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 55rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+    padding-block: 2rem;
+    flex: 1;
+}
+
+.dev-card {
+    background-color: var(--card-bg);
+    padding-inline: 1.5rem;
+    padding-block: 2rem;
+    border-radius: 1rem;
+    border: 0.0625rem solid var(--border-color);
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.06);
+    border-block-start: 0.375rem solid var(--primary-color);
+}
+
+/* 4. رأس الصفحة (Mobile-First) */
+header {
+    background-color: var(--card-bg);
+    border-block-end: 0.0625rem solid var(--border-color);
+    padding-block: 1rem;
+    padding-inline: 1.5rem;
+}
+
+.header-content {
+    max-width: 55rem;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 700;
+    padding-inline: 0.85rem;
+    padding-block: 0.4rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover {
+    background-color: var(--accent-bg);
+    color: var(--secondary-color);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 0.1875rem solid var(--secondary-color);
+    outline-offset: 0.15rem;
+}
+
+/* 5. العناوين */
+h1 {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    color: var(--primary-color);
+    margin-block: 0.5rem;
+}
+
+h2, h3 {
+    color: var(--primary-color);
+    margin-block-start: 1.75rem;
+    margin-block-end: 0.75rem;
+    font-size: 1.35rem;
+}
+
+/* 6. بطاقة GitHub في الصفحة الرئيسية */
+.github-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    background-color: var(--accent-bg);
+    border: 0.0625rem solid var(--border-color);
+    border-radius: 0.75rem;
+    padding-inline: 1.25rem;
+    padding-block: 1.5rem;
+    margin-block-start: 1.25rem;
+}
+
+.github-avatar {
+    border-radius: 50%;
+    border: 0.1875rem solid var(--primary-color);
+    object-fit: cover;
+}
+
+.github-info h3 {
+    margin-block: 0 0.25rem;
+}
+
+.github-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-block: 0.75rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.github-link {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: var(--card-bg);
+    padding-inline: 1.15rem;
+    padding-block: 0.45rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.github-link:hover {
+    background-color: var(--secondary-color);
+}
+
+/* 7. شبكة بطاقات المشاريع */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+    margin-block: 1.5rem;
+}
+
+.project-card {
+    background-color: var(--card-bg);
+    padding-inline: 1.25rem;
+    padding-block: 1.25rem;
+    border: 0.0625rem solid var(--border-color);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.project-card h3 {
+    margin-block: 0;
+    font-size: 1.15rem;
+}
+
+.project-card h3 a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.project-card h3 a:hover {
+    text-decoration: underline;
+    color: var(--secondary-color);
+}
+
+.repo-lang {
+    align-self: flex-start;
+    background-color: var(--accent-bg);
+    color: var(--primary-color);
+    border: 0.0625rem solid var(--border-color);
+    padding-inline: 0.65rem;
+    padding-block: 0.2rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-block-start: auto;
+}
+
+/* 8. الجدول والقوائم */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block: 1.25rem;
+    font-size: 0.95rem;
+}
+
+th, td {
+    border: 0.0625rem solid var(--border-color);
+    padding-inline: 0.75rem;
+    padding-block: 0.65rem;
+    text-align: start;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: var(--card-bg);
+    font-weight: 700;
+}
+
+tr:nth-child(even) {
+    background-color: var(--accent-bg);
+}
+
+ol, ul {
+    padding-inline-start: 1.5rem;
+    margin-block: 0.75rem;
+}
+
+/* 9. النموذج ورسائل الحالة */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    margin-block-end: 0.35rem;
+    color: var(--primary-color);
+}
+
+input, textarea {
+    width: 100%;
+    padding-inline: 0.85rem;
+    padding-block: 0.65rem;
+    border: 0.0625rem solid var(--border-color);
+    border-radius: 0.5rem;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: #fafafa;
+}
+
+input:focus, textarea:focus {
+    background-color: var(--card-bg);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(30, 82, 102, 0.15);
+    outline: none;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: var(--card-bg);
+    border: none;
+    padding-inline: 1.5rem;
+    padding-block: 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 700;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: var(--secondary-color);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.status-message {
+    font-weight: 700;
+    margin-block: 0.75rem;
+    min-height: 1.5rem;
+}
+
+.status-error {
+    color: var(--error-color);
+}
+
+.status-success {
+    color: var(--success-color);
+}
+
+/* 10. التذييل */
+footer {
+    background-color: var(--card-bg);
+    border-block-start: 0.0625rem solid var(--border-color);
+    text-align: center;
+    padding-block: 1rem;
+    padding-inline: 1rem;
+    margin-block-start: auto;
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* 11. التجاوب (Mobile-First Media Query) */
+@media (min-width: 48rem) {
+    .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .dev-card {
+        padding-inline: 2.5rem;
+        padding-block: 2.5rem;
+    }
+
+    .github-card {
+        flex-direction: row;
+        text-align: start;
+        align-items: center;
+    }
+
+    .github-stats {
+        justify-content: flex-start;
+    }
+}
